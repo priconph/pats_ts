@@ -271,7 +271,7 @@ class DeviceController extends Controller
 
         $validator = Validator::make($data, [
             // 'name' => ['required', 'string', 'max:255', 'unique:devices'],
-            'po_no' => 'required',
+            'po_no' => 'required|unique:devices,po_no,'. $request->device_id,
             'name' => ['required', 'string', 'max:255'],
             // 'barcode' => ['required', 'string', 'max:255', 'unique:devices'],
             'barcode' => ['required', 'string', 'max:255'],
@@ -366,9 +366,10 @@ class DeviceController extends Controller
         $data = $request->all();
 
         $validator = Validator::make($data, [
-            'po_no' => 'required',
+            // 'po_no' => 'required|unique:devices,barcode,'. $request->po_no,
+            // 'po_no' => 'required|unique:devices,po_no,'. $request->device_id,
             'name' => 'required|string|max:255',
-            'barcode' => 'required|string|max:255|unique:devices,barcode,'. $request->device_id,
+            'barcode' => 'required|string|max:255',
             // 'mrp_no' => ['required', 'string', 'max:255'],
             'boxing' => ['numeric', 'required'],
             'ship_boxing' => ['numeric', 'required'],

@@ -5608,7 +5608,6 @@ class ProductionRuncardController extends Controller
     }
     public function edit_prod_runcard_station_with_defect(Request $request){
         // return 'working function';
-        // //DB::commit(); mdr checking
         date_default_timezone_set('Asia/Manila');
         $timeNow = date('H:i');
         $time = explode(':', $timeNow);
@@ -5893,7 +5892,7 @@ class ProductionRuncardController extends Controller
                                             return $return;
                                         }
                                     }
-                                    return count($deviceProcessFlowMaterialsArray);
+                                    // return count($deviceProcessFlowMaterialsArray);
                                 }
 
 
@@ -10063,7 +10062,6 @@ class ProductionRuncardController extends Controller
     //                                         ]);
     //                                     }
 
-    //                                     DB::commit();
     //                                     $final_result = 1;
     //                                     $remarks = "Material Saved";
     //                                 }
