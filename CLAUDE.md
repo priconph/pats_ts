@@ -17,7 +17,7 @@ Update this line after every step:
 - [x] Docker environment built (php74 / php82 / php84 / db)
 - [x] Laravel 6  (php74)   ← in progress
 - [x] Laravel 7  (php74)
-- [ ] Laravel 8  (php74)
+- [x] Laravel 8  (php74)
 - [ ] Laravel 9  (php82)
 - [ ] Laravel 10 (php82)
 - [ ] Mix → Vite (`mix-to-vite.sh`)

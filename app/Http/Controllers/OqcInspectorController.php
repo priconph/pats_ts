@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Model\oqcLotApp;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -39,6 +38,7 @@ class OqcInspectorController extends Controller
     			$result = '<button type="button"><i class="fa fa-edit fa-sm"></i><button>';
     			return $result;
     		})
+    		->make(true);
     }
 
     public function submit_oqcins(Request $request)
