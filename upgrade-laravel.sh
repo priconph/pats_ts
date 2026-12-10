@@ -89,6 +89,17 @@ fi
 
 export COMPOSER_MEMORY_LIMIT=-1
 
+# Newer Composer versions refuse to install package versions that have security
+# advisories. Every Laravel 6-8 release (and Carbon 2) has some, so an upgrade
+# through those versions is impossible with blocking on. Turn it off for this
+# container only (global config in $COMPOSER_HOME), never in your composer.json.
+# The final Laravel 11/12 versions you deploy are fully patched.
+export COMPOSER_NO_SECURITY_BLOCKING=1
+composer config --global --no-interaction policy.advisories.block false >/dev/null 2>&1 || true
+composer config --global --no-interaction audit.block-insecure false   >/dev/null 2>&1 || true
+NOBLOCK=""
+if composer update --help 2>/dev/null | grep -q -- '--no-security-blocking'; then NOBLOCK="--no-security-blocking"; fi
+
 # true if the package is in require or require-dev
 has() {
   php -r '$j=json_decode(file_get_contents("composer.json"),true);
@@ -131,6 +142,14 @@ found() { grep -rqE --include='*.php' -- "$1" $CODE_DIRS 2>/dev/null; }
 say "Updating composer.json for Laravel $TARGET"
 # ---------------------------------------------------------------------------
 composer config --no-interaction --unset platform 2>/dev/null || true
+
+# fzaninotto/faker is abandoned and has no PHP 8 version: from Laravel 8 on, swap it
+# for fakerphp/faker (drop-in replacement, same Faker\ namespace). Runs every step,
+# so it is fixed even if an earlier step was done with an older copy of this script.
+if [ "$TARGET" -ge 8 ] && has fzaninotto/faker; then
+  drop fzaninotto/faker
+  has fakerphp/faker || add_dev fakerphp/faker "^1.23"
+fi
 
 case "$TARGET" in
   6)
@@ -196,8 +215,6 @@ case "$TARGET" in
     bump laravelcollective/html  "^6.2"
     bump doctrine/dbal           "^2.13|^3.1"
     bump laravel/helpers         "^1.4"
-    # fzaninotto/faker was abandoned; fakerphp/faker is the drop-in replacement
-    if has fzaninotto/faker; then drop fzaninotto/faker; add_dev fakerphp/faker "^1.9.1"; fi
     # old $factory->define() factories keep working through laravel/legacy-factories
     if grep -rqE '\$factory->(define|state)' database/factories 2>/dev/null && ! has laravel/legacy-factories; then
       add_dev laravel/legacy-factories "^1.1"
@@ -294,7 +311,8 @@ esac
 say "Running composer update -W (this can take a few minutes)"
 # ---------------------------------------------------------------------------
 # --no-scripts: package:discover runs later, after the code fixes below
-if ! composer update -W --no-interaction --no-scripts; then
+# shellcheck disable=SC2086
+if ! composer update -W --no-interaction --no-scripts $NOBLOCK; then
   echo
   warn "Composer could not resolve the dependencies. Read the 'Problem 1, Problem 2...' lines above."
   echo "  Also useful:  composer why-not laravel/framework ^$TARGET.0"
