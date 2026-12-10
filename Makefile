@@ -39,7 +39,7 @@ stop:
 up:
 	sudo docker compose -f docker-compose.yml up -d
 composer-update:
-    sudo docker compose -f docker-compose.yml exec pats_ts-app-1 bash
+    sudo docker compose -f docker-compose.yml exec app bash
     sudo docker compose -f docker-compose.yml exec app bash #docker
 	docker exec laravel-app bash -c "composer update"
 

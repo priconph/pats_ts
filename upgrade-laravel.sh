@@ -3,17 +3,18 @@
 # upgrade-laravel.sh: move a Laravel app up ONE major version.
 # Supports Laravel 5.8 -> 6 -> 7 -> 8 -> 9 -> 10 (and on to 11 and 12).
 #
-# Run INSIDE the app container, from the project root:
-#   docker compose exec -u www-data app bash
+# Run INSIDE the matching PHP container, from the project root:
 #
-#   PHP_VERSION=7.4 in .env, rebuild, then:
+#   docker compose exec -u www-data php74 bash     (PHP 7.4)
 #     bash upgrade-laravel.sh 6      # 5.8 -> 6
 #     bash upgrade-laravel.sh 7      # 6   -> 7
 #     bash upgrade-laravel.sh 8      # 7   -> 8
-#   PHP_VERSION=8.2 in .env, rebuild, then:
+#
+#   docker compose exec -u www-data php82 bash     (PHP 8.2)
 #     bash upgrade-laravel.sh 9      # 8   -> 9
 #     bash upgrade-laravel.sh 10     # 9   -> 10
-#   PHP_VERSION=8.4 in .env, rebuild, then (optional):
+#
+#   docker compose exec -u www-data php84 bash     (PHP 8.4)
 #     bash upgrade-laravel.sh 11     # 10  -> 11
 #     bash upgrade-laravel.sh 12     # 11  -> 12
 #
@@ -78,11 +79,11 @@ ver_lt() { php -r "exit(version_compare('$1','$2','<')?0:1);"; }
 if ver_lt "$PHPV" "$MIN" || ver_lt "$MAX" "$PHPV"; then
   echo
   warn "Laravel $TARGET needs PHP $MIN - $MAX, but this container runs PHP $PHPV."
-  echo "  1. exit the container"
-  echo "  2. in .env set:  PHP_VERSION=$REC"
-  echo "  3. docker compose up -d --build"
-  echo "  4. docker compose exec -u www-data app bash"
-  echo "  5. bash upgrade-laravel.sh $TARGET"
+  SVC=php${REC/./}
+  echo "  Exit this container and open the PHP $REC one:"
+  echo "    exit"
+  echo "    docker compose exec -u www-data $SVC bash"
+  echo "    bash upgrade-laravel.sh $TARGET"
   exit 1
 fi
 
@@ -452,15 +453,15 @@ php artisan --version || true
 NEXT=$((TARGET+1))
 NOTE=""
 case "$NEXT" in
-  9)  NOTE="     Laravel 9 needs PHP 8.0-8.2: set PHP_VERSION=8.2 in .env and rebuild first." ;;
-  11) NOTE="     Laravel 11 needs PHP 8.2+: set PHP_VERSION=8.4 in .env and rebuild first." ;;
+  9)  NOTE="     Laravel 9 needs PHP 8.2: exit, then run it in:  docker compose exec -u www-data php82 bash" ;;
+  11) NOTE="     Laravel 11 needs PHP 8.4: exit, then run it in:  docker compose exec -u www-data php84 bash" ;;
 esac
 cat <<TXT
 
 Next:
   1. git diff                       # review every change
   2. php artisan test               # or vendor/bin/phpunit
-  3. open http://localhost:8080 and click through login, forms, reports, Excel exports, DataTables
+  3. open the app (php74: :8074, php82: :8082, php84: :8084 on localhost) and click through login, forms, reports, Excel exports, DataTables
   4. git add -A && git commit -m "Upgrade to Laravel $TARGET"
   5. then run: bash upgrade-laravel.sh $NEXT
 $NOTE

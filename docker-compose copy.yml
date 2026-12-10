@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.2}
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: laravel-upgrade-pats-ts:php${PHP_VERSION:-8.2}
+    ports:
+      - "8081:80"
+    volumes:
+      - ./:/var/www/html

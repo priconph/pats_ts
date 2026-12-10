@@ -1,13 +1,27 @@
+x-php: &php
+  volumes:
+    - ./:/var/www/html
 services:
-  app:
+  php74:
+    <<: *php
     build:
       context: .
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.2}
+        PHP_VERSION: "7.4"
         UID: ${UID:-1000}
         GID: ${GID:-1000}
-    image: laravel-upgrade-pats-ts:php${PHP_VERSION:-8.2}
+    image: laravel-upgrade:php7.4
     ports:
-      - "8081:80"
-    volumes:
-      - ./:/var/www/html
+      - "8074:80"
+
+  php82:
+    <<: *php
+    build:
+      context: .
+      args:
+        PHP_VERSION: "8.2"
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: laravel-upgrade:php8.2
+    ports:
+      - "8082:80"
