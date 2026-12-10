@@ -42,7 +42,7 @@ composer-update:
     sudo docker compose -f docker-compose.yml exec app bash
     sudo docker compose -f docker-compose.yml exec app bash #docker
 	docker exec laravel-app bash -c "composer update"
-
+    bash upgrade-laravel.sh 9
 data:
 	docker exec laravel-app bash -c "php artisan migrate"
 	docker exec laravel-app bash -c "php artisan db:seed"

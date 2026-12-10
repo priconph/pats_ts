@@ -4,7 +4,7 @@
 #   php74 -> php-7-4      php82 -> php-8-2      php84 -> php-8-4-27
 # Build the base images first:  sudo bash build-php-bases.sh
 # ---------------------------------------------------------------------------
-ARG BASE_IMAGE=php-7-4
+ARG BASE_IMAGE=php-8-2
 FROM ${BASE_IMAGE}
 
 # Match the container's www-data user to your host user (avoids root-owned files on Linux)
