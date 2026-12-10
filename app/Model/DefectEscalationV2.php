@@ -10,7 +10,7 @@ use App\Model\ProductionRuncard;
 use App\Model\DefectReworkDetails;
 use App\Model\DefectImmediateAction;
 use App\Model\DefectContainmentAction;
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 use App\Model\DefectProblemVerification;
 use App\Model\DefectLevelTwoVerification;
 use App\Model\DefectFinalDispositionDetails;

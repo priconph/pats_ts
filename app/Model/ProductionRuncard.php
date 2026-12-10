@@ -9,7 +9,7 @@ use App\Model\MaterialProcess;
 use App\Model\WBSSakidashiIssuance;
 use App\Model\ProdRuncardMaterialList;
 use App\Model\ProductionRuncardStation;
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 use App\Model\MaterialIssuanceSubSystem;
 use App\Model\ProductionRuncardStationMOD;
 use App\Model\ProductionRuncardStationMaterial;

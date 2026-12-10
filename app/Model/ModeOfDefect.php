@@ -2,7 +2,7 @@
 
 namespace App\Model;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 
 class ModeOfDefect extends Model
 {

@@ -2,7 +2,7 @@
 
 namespace App\Model;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 use App\Model\Device;
 // use App\Model\Station;
 // use App\Model\SubStation;

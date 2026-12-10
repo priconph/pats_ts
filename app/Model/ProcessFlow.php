@@ -2,7 +2,7 @@
 
 namespace App\Model;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 use App\Model\SubStation;
 use App\Model\DeviceProcessFlowMaterial;
 

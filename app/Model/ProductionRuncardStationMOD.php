@@ -2,7 +2,7 @@
 
 namespace App\Model;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 use App\Model\ProductionRuncard;
 use App\Model\ProductionRuncardStation;
 use App\Model\ModeOfDefect;

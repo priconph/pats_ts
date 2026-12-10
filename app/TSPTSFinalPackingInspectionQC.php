@@ -2,7 +2,7 @@
 
 namespace App;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 
 class TSPTSFinalPackingInspectionQC extends Model
 {

@@ -48,4 +48,10 @@ class User extends Authenticatable
     public function oqc_stamps(){
         return $this->hasMany(OQCStamp::class, 'user_id', 'id');
     }
+
+    // Laravel 7+: keep legacy "Y-m-d H:i:s" JSON date format
+    protected function serializeDate(\DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
 }

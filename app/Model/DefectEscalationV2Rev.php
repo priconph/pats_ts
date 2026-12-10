@@ -12,7 +12,7 @@ use App\Model\DefectImmediateAction;
 use App\Model\DefectImmediateActionV2;
 use App\Model\DefectContainmentAction;
 use App\Model\DefectContainmentActionV2;
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 use App\Model\DefectProblemVerification;
 use App\Model\DefectProblemVerificationV2;
 use App\Model\DefectLevelTwoVerification;

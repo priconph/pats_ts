@@ -6,7 +6,7 @@ use App\Model\AssemblyLine;
 use App\Model\ModeOfDefect;
 use App\Model\ProductionRuncard;
 use App\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 
 class DefectFinalDispositionDetails extends Model
 {

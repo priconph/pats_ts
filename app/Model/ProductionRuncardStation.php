@@ -15,7 +15,7 @@ use App\Model\ProcessFlow;
 use App\Model\DefectEscalationV2;
 
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 
 class ProductionRuncardStation extends Model
 {

@@ -3,7 +3,7 @@
 namespace App\Model;
 
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 
 class DefectImmediateActionV2 extends Model
 {

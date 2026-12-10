@@ -3,7 +3,7 @@
 namespace App\Model;
 use App\Model\EEDMSTrouble;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Support\LegacyModel as Model;
 
 class EEDMSGeneralLogistics extends Model
 {
