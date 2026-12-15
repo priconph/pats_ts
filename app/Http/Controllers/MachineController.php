@@ -215,7 +215,7 @@ class MachineController extends Controller
         // return 'TODO get_machines_for_runcard_station';
 
         $device = CommonController::getInstance()->getMatrixByPoNo([
-            'po_no'=> '',
+            'po_no'=> $request->txt_po_number,
             'name'=>  $request->txt_device_name_lbl,
             'barcode'=> '',
             'get_or_first'=> '',

@@ -473,7 +473,7 @@ function GetCboMachineForRuncardStation(cboElement){
         method: 'get',
         data: {
             txt_device_name_lbl: $("#txt_device_name_lbl").val(),
-            // txt_po_number: $("#txt_po_number").val(),
+            txt_po_number: $("#txt_po_number_lbl").val(),
             // txt_prod_runcard_id_query: $("#txt_prod_runcard_id_query").val(),
         },
         dataType: 'json',
