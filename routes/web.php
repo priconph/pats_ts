@@ -366,7 +366,7 @@ Route::middleware('checkSession')->group(function(){
     Route::get('/drawing_ref', function () {
         return view('drawing_ref');
     })->name('drawing_ref');
-
+});
 
     /* EXCEL REPORT */
 
@@ -377,6 +377,21 @@ Route::middleware('checkSession')->group(function(){
     Route::get('/traceability_export_rev1', function () {
         return view('traceability_export_rev1');
     })->name('traceability_export_rev1');
+
+    // OQC CONTROLLER
+    Route::get('/oqclotapp', function () {
+        return view('oqclotapp');
+    })->name('oqclotapp');
+
+    // OQC Visual Inspection CONTROLLER
+    Route::get('/oqclvisualinspection', function () {
+        return view('oqclvisualinspection');
+    })->name('oqclvisualinspection');
+    //- 03042020
+    Route::get('/exportpartslotrecord', function () {
+        return view('exportpartslotrecord');
+    })->name('exportpartslotrecord');
+
 
 
     Route::get('/export_traceability/{po_number_test}/{lot_no_from}/{lot_no_to}/{shipment_date_test}', 'ExportTraceabilityReportControllerOrig@export_traceability');
@@ -543,10 +558,6 @@ Route::middleware('checkSession')->group(function(){
     // USER LEVEL CONTROLLER
     Route::get('/get_user_levels', 'UserLevelController@get_user_levels');
 
-    // OQC CONTROLLER
-    Route::get('/oqclotapp', function () {
-        return view('oqclotapp');
-    })->name('oqclotapp');
 
     Route::get('/get_oqc_inspection_data_test', 'OQCLotAppController@get_oqc_inspection_data_test');
     Route::get('/test_data', 'OQCLotAppController@test_data');
@@ -568,11 +579,6 @@ Route::middleware('checkSession')->group(function(){
     Route::get('/get_user_details_lotapp_arr', 'OQCLotAppController@get_user_details_lotapp_arr');
     Route::get('/get_lot_app_by_id', 'OQCLotAppController@get_lot_app_by_id');
     Route::get('/fn_get_lot_app_by_id', 'OQCLotAppController@fn_get_lot_app_by_id');
-
-    // OQC Visual Inspection CONTROLLER
-    Route::get('/oqclvisualinspection', function () {
-        return view('oqclvisualinspection');
-    })->name('oqclvisualinspection');
 
     Route::get('/get_oqc_lotapp_details', 'OQCVIRController@get_oqc_lotapp_details');
     Route::get('/get_oqclot_details', 'OQCVIRController@get_oqclot_details');
@@ -947,11 +953,8 @@ Route::middleware('checkSession')->group(function(){
     Route::post('/submit_shipping_details','OQCPrelimInspectionController@submit_shipping_details');
     Route::post('/submit_oqc_inspection_supervisor','OQCPrelimInspectionController@submit_oqc_inspection_supervisor');
 
-    //- 03042020
-    Route::get('/exportpartslotrecord', function () {
-        return view('exportpartslotrecord');
-    })->name('exportpartslotrecord');
-
+    
+   
     Route::get('/export_parts_lot_record', 'OQCLotAppController@export_parts_lot_record');
 
 
@@ -1116,4 +1119,3 @@ Route::middleware('checkSession')->group(function(){
     Route::get('/get_runcard_with_defects_v2', 'DefectEscalationV2Controller@get_runcard_with_defects_v2'); // production runcard with defects for runcard_dropdown
 
     Route::get('/get_defect_count', 'DefectEscalationDarrenController@get_defect_count'); // production runcard with defects for runcard_dropdown
-});

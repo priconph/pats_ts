@@ -16,8 +16,13 @@ class CheckSessionExist
      */
     public function handle(Request $request, Closure $next)
     {
-        session_start();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         if (!$_SESSION) {
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['message' => 'Session expired'], 401);
+            }
             return redirect('../pats_ts');
         }
         return $next($request);
